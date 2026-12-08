@@ -10,3 +10,11 @@ add_subdirectory(core)
 
 add_executable(lambda_cli cli/main.cpp)
 target_link_libraries(lambda_cli PRIVATE lambda_core)
+
+include(CTest)
+
+if(BUILD_TESTING)
+    add_executable(lambda_core_tests tests/test_core.cpp)
+    target_link_libraries(lambda_core_tests PRIVATE lambda_core)
+    add_test(NAME lambda_core_version COMMAND lambda_core_tests)
+endif()
