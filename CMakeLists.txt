@@ -26,10 +26,13 @@ if(BUILD_TESTING)
     add_executable(lambda_core_tests tests/test_core.cpp)
     add_executable(lambda_vector3_tests tests/test_vec3.cpp)
     add_executable(lambda_deterministic_tests tests/test_deterministic_math.cpp)
+    add_executable(lambda_math_golden_tests tests/test_math_golden.cpp)
+
 
     target_link_libraries(lambda_core_tests PRIVATE lambda_core)
     target_link_libraries(lambda_vector3_tests PRIVATE lambda_core)
     target_link_libraries(lambda_deterministic_tests PRIVATE lambda_core)
+    target_link_libraries(lambda_math_golden_tests PRIVATE lambda_core)
 
     add_test(NAME lambda_core_version COMMAND lambda_core_tests)
     add_test(NAME lambda_vector3 COMMAND lambda_vector3_tests)
