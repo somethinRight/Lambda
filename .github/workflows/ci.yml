@@ -54,5 +54,9 @@ jobs:
           with:
             name: golden-ubuntu-latest
             path: linux
+        - name: Normalize line endings
+          run: 
+            sed -i 's/\r$//' windows/golden.txt
+            sed -i 's/\r$//' linux/golden.txt
         - name: Compare outputs
           run: diff -u windows/golden.txt linux/golden.txt
