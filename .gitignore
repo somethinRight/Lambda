@@ -1,0 +1,25 @@
+# Build
+build/
+out/
+cmake-build-*/
+bin/
+obj/
+
+# VS
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.user
+
+# Godot
+.godot/
+.import/
+
+# VS Code
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temp files
+*.tmp
+*.log
