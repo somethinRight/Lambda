@@ -52,7 +52,7 @@ jobs:
         - name: Download Linux golden output.
           uses: actions/download-artifact@v4
           with:
-            name: golden-linux-latest
+            name: golden-ubuntu-latest
             path: linux
         - name: Compare outputs
           run: diff -u windows/golden.txt linux/golden.txt
