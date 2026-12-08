@@ -3,7 +3,7 @@
 #include "lambda/core.hpp"
 
 int main() {
-    std::cout << "Running core tests..." << std::endl;
+    std::cout << "Running core tests...\n";
 
     if(lambda::version() != 1) {
         std::cerr << "FAIL: Lambda core version test\n";

@@ -8,6 +8,15 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_subdirectory(core)
 
+if(MSVC)
+    target_compile_options(lambda_core PRIVATE /fp:strict)
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(lambda_core PRIVATE 
+        -fno-fast-math
+        -ffp-contract=off
+    )
+endif()
+
 add_executable(lambda_cli cli/main.cpp)
 target_link_libraries(lambda_cli PRIVATE lambda_core)
 
@@ -15,6 +24,15 @@ include(CTest)
 
 if(BUILD_TESTING)
     add_executable(lambda_core_tests tests/test_core.cpp)
+    add_executable(lambda_vector3_tests tests/test_vec3.cpp)
+    add_executable(lambda_deterministic_tests tests/test_deterministic_math.cpp)
+
     target_link_libraries(lambda_core_tests PRIVATE lambda_core)
+    target_link_libraries(lambda_vector3_tests PRIVATE lambda_core)
+    target_link_libraries(lambda_deterministic_tests PRIVATE lambda_core)
+
     add_test(NAME lambda_core_version COMMAND lambda_core_tests)
+    add_test(NAME lambda_vector3 COMMAND lambda_vector3_tests)
+    add_test(NAME lambda_deterministic COMMAND lambda_deterministic_tests)
+
 endif()

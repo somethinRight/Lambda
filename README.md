@@ -13,4 +13,23 @@ A Source 2 inspired game framework build in godot.
 
 ## Status
 
-Early Development - Slice 0: Foundation
+## Slice 0: Foundation
+
+### Completed
+
+- [X] Windows C++ dev environment set up.
+- [X] Initial repo structure set up.
+- [X] Native C++ library started.
+- [X] Standalone CLI Executable.
+- [X] CMake build working.
+- [X] Initial automated core test.
+- [X] Github repo
+- [X] Windows CI
+- [X] Linux CI
+
+### Next
+
+- [ ] Deterministic Vector3 math
+- [ ] Cross-platform golden tests
+- [ ] Godot technical experiments
+- [ ] ENet transport experiments
