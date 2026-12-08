@@ -1,5 +1,5 @@
-#include <cmath>
 #include "lambda/math/vector3.hpp"
+#include "lambda/math/deterministic_math.hpp"
 
 namespace lambda::math {
 	Vector3 Vector3::operator+(const Vector3& rhs) const noexcept {
@@ -48,7 +48,7 @@ namespace lambda::math {
 	}
 
 	float Vector3::length() const noexcept {
-		return std::sqrt(length_squared());
+		return lambda::math::deterministic_sqrt(length_squared());
 	}
 
 	Vector3 Vector3::normalized() const noexcept {
