@@ -55,8 +55,9 @@ jobs:
             name: golden-ubuntu-latest
             path: linux
         - name: Normalize line endings
+          shell: bash
           run: 
-            sed -i 's/\r$//' windows/golden.txt
-            sed -i 's/\r$//' linux/golden.txt
+            python3 -c "from pathlib import Path; [Path(p).write_bytes(Path(p).read_bytes().replace(b'\r\n', b'\n')) for p in ['windows/golden.txt', 'linux/golden.txt']]"
         - name: Compare outputs
+          shell: bash
           run: diff -u windows/golden.txt linux/golden.txt
