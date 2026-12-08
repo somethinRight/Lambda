@@ -19,8 +19,8 @@ jobs:
         - name: "Checkout repository"
           uses: actions/checkout@v3
         - name: "Configure CMake"
-          run: cmake -S . -B build
+          run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
         - name: "Build Lambda"
-          run: cmake --build build -DCMAKE_BUILD_TYPE=Debug
+          run: cmake --build build --config Debug
         - name: "Run Tests"
           run: ctest --test-dir build -C Debug --output-on-failure
