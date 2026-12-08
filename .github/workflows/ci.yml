@@ -25,7 +25,7 @@ jobs:
           - name: "Run Tests"
             run: ctest --test-dir build -C Debug --output-on-failure
           - name: "Generate Golden Output"
-            run: | ./build/lambda_math_golden_tests > golden.txt
+            run: ./build/lambda_math_golden_tests > golden.txt
             shell: bash
           - name: "Upload Golden Output"
             uses: actions/upload-artifact@v4
