@@ -15,5 +15,5 @@ target_sources(lambda_core PRIVATE
 )
 
 target_sources(lambda_core PRIVATE
-    src/math/deterministic_math.cpp
+    src/math/determinism.cpp
 )

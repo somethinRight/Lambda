@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <iostream>
 
-#include "lambda/math/deterministic_math.hpp"
+#include "lambda/math/determinism.hpp"
 
 using lambda::math::deterministic_sqrt;
 

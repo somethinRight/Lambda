@@ -4,11 +4,12 @@
 #include <iomanip>
 #include <iostream>
 
-#include "lambda/math/deterministic_math.hpp"
+#include "lambda/math/determinism.hpp"
 
 using lambda::math::deterministic_sqrt;
 
 int main() {
+	constexpr float pi = 3.14159265358979323846F;
 	constexpr float inputs[] = {
 		0.0f,
 		1.0f,
@@ -28,6 +29,18 @@ int main() {
 		std::numeric_limits<float>::denorm_min()
 	};
 
+	const float trig_values[] = {
+		0.0f,
+		-0.0f,
+		pi / 6.0f,
+		pi / 4.0f,
+		pi / 3.0f,
+		pi / 2.0f,
+		-pi / 2.0f,
+		pi,
+		-pi
+	};
+
 	for (const float input : inputs) {
 		const float result = deterministic_sqrt(input);
 		const uint32_t bits = std::bit_cast<uint32_t>(result);
@@ -38,6 +51,18 @@ int main() {
 			<< std::setw(8)
 			<< bits
 			<< '\n';
+	}
+
+	for (float value : trig_values) {
+		const auto sin_bits = std::bit_cast<std::uint32_t>(
+			lambda::math::deterministic_sin(value)
+		);
+
+		const auto cos_bits = std::bit_cast<std::uint32_t>(
+			lambda::math::deterministic_cos(value)
+		);
+
+		std::cout << "sin: " << std::hex << sin_bits << " cos: " << cos_bits << "\n";
 	}
 
 	return 0;

@@ -25,7 +25,7 @@ include(CTest)
 if(BUILD_TESTING)
     add_executable(lambda_core_tests tests/test_core.cpp)
     add_executable(lambda_vector3_tests tests/test_vec3.cpp)
-    add_executable(lambda_deterministic_tests tests/test_deterministic_math.cpp)
+    add_executable(lambda_deterministic_tests tests/test_determinism.cpp)
     add_executable(lambda_math_golden_tests tests/test_math_golden.cpp)
 
 

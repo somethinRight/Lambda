@@ -1,5 +1,5 @@
 #include "lambda/math/vector3.hpp"
-#include "lambda/math/deterministic_math.hpp"
+#include "lambda/math/determinism.hpp"
 
 namespace lambda::math {
 	Vector3 Vector3::operator+(const Vector3& rhs) const noexcept {
