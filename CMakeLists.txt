@@ -27,6 +27,7 @@ if(BUILD_TESTING)
     add_executable(lambda_vector3_tests tests/test_vec3.cpp)
     add_executable(lambda_deterministic_tests tests/test_determinism.cpp)
     add_executable(lambda_trigonometry_tests tests/test_trigonometry.cpp)
+    add_executable(lambda_atan2_tests tests/test_atan2.cpp)
     add_executable(lambda_math_golden_tests tests/test_math_golden.cpp)
 
 
@@ -34,10 +35,13 @@ if(BUILD_TESTING)
     target_link_libraries(lambda_vector3_tests PRIVATE lambda_core)
     target_link_libraries(lambda_deterministic_tests PRIVATE lambda_core)
     target_link_libraries(lambda_trigonometry_tests PRIVATE lambda_core)
+    target_link_libraries(lambda_atan2_tests PRIVATE lambda_core)
     target_link_libraries(lambda_math_golden_tests PRIVATE lambda_core)
 
     add_test(NAME lambda_core_version COMMAND lambda_core_tests)
     add_test(NAME lambda_vector3 COMMAND lambda_vector3_tests)
     add_test(NAME lambda_deterministic COMMAND lambda_deterministic_tests)
     add_test(NAME lambda_trigonometry COMMAND lambda_trigonometry_tests)
+    add_test(NAME lambda_atan2 COMMAND lambda_atan2_tests)
+
 endif()

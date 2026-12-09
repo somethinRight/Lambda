@@ -10,6 +10,7 @@ using lambda::math::deterministic_sqrt;
 
 int main() {
 	constexpr float pi = 3.14159265358979323846F;
+
 	constexpr float inputs[] = {
 		0.0f,
 		1.0f,
@@ -51,6 +52,19 @@ int main() {
 	-100000.0f
 	};
 
+	const float atan2_values[][2] = {
+		{ 0.0F, 1.0F },
+		{ 1.0F, 0.0F },
+		{ 0.0F, -1.0F },
+		{ -1.0F, 0.0F },
+		{ 1.0F, 1.0F },
+		{ 1.0F, -1.0F },
+		{ -1.0F, -1.0F },
+		{ -1.0F, 1.0F },
+		{ 2.0F, 2.0F },
+		{ 3.0F, 3.0F }
+	};
+
 	for (const float input : inputs) {
 		const float result = deterministic_sqrt(input);
 		const uint32_t bits = std::bit_cast<uint32_t>(result);
@@ -85,6 +99,11 @@ int main() {
 		);
 
 		std::cout << "sin: " << std::hex << sin_bits << " cos: " << cos_bits << "\n";
+	}
+
+	for (const auto& value : atan2_values) {
+		const auto bits = std::bit_cast<std::uint32_t>(lambda::math::deterministic_atan2(value[0], value[1]));
+		std::cout << "atan2: " << std::hex << bits << '\n';
 	}
 
 	return 0;
