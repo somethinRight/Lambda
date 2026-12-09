@@ -41,6 +41,16 @@ int main() {
 		-pi
 	};
 
+	const float extended_trig_values[] = {
+	2.0f * pi,
+	3.0f * pi / 2.0f,
+	10.0f * pi,
+	100.0f * pi,
+	1000.0f * pi,
+	100000.0f,
+	-100000.0f
+	};
+
 	for (const float input : inputs) {
 		const float result = deterministic_sqrt(input);
 		const uint32_t bits = std::bit_cast<uint32_t>(result);
@@ -54,6 +64,18 @@ int main() {
 	}
 
 	for (float value : trig_values) {
+		const auto sin_bits = std::bit_cast<std::uint32_t>(
+			lambda::math::deterministic_sin(value)
+		);
+
+		const auto cos_bits = std::bit_cast<std::uint32_t>(
+			lambda::math::deterministic_cos(value)
+		);
+
+		std::cout << "sin: " << std::hex << sin_bits << " cos: " << cos_bits << "\n";
+	}
+
+	for (float value : extended_trig_values) {
 		const auto sin_bits = std::bit_cast<std::uint32_t>(
 			lambda::math::deterministic_sin(value)
 		);

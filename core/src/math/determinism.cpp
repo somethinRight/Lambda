@@ -50,6 +50,9 @@ namespace lambda::math {
 		constexpr float pi      = 3.14159265358979323846F;
 		constexpr float half_pi = 1.57079632679489661923F;
 
+		constexpr double two_pi         = 6.283185307179586476925286766559;
+		constexpr double inverse_two_pi = 0.159154943091895335768883763373;
+
 		const float canonical_nan = std::bit_cast<float>(0x7FC00000U);
 
 		struct SinCos {
@@ -61,7 +64,7 @@ namespace lambda::math {
 			const std::uint32_t bits = std::bit_cast<std::uint32_t>(radians);
 			const std::uint32_t exponent = bits & 0x7F800000U;
 
-			if (exponent == 0x7F800000U || radians > pi || radians < -pi) {
+			if (exponent == 0x7F800000U || radians > 1000000.0F || radians < -1000000.0F) {
 				return { canonical_nan, canonical_nan };
 			}
 
@@ -69,7 +72,14 @@ namespace lambda::math {
 				return { radians, 1.0F };
 			}
 
-			float x = radians;
+			const double scaled = static_cast<double>(radians) * inverse_two_pi;
+			const auto turns = static_cast<std::int64_t>(scaled + (scaled >= 0.0 ? 0.5 : -0.5));
+
+			const double reduced =
+				static_cast<double>(radians) -
+				static_cast<double>(turns) * two_pi;
+
+			float x = static_cast<float>(reduced);
 			float cosine_sign = 1.0F;
 
 			if (x > half_pi) {
