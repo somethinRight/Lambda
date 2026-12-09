@@ -1,4 +1,4 @@
-# Lambda - V 0.0
+# Lambda - V 0.0.4
 
 A Source 2 inspired game framework build in godot.
 
@@ -26,10 +26,10 @@ A Source 2 inspired game framework build in godot.
 - [X] Github repo
 - [X] Windows CI
 - [X] Linux CI
+- [X] Deterministic Vector3 math
+- [X] Cross-platform golden tests
 
 ### Next
 
-- [ ] Deterministic Vector3 math
-- [ ] Cross-platform golden tests
 - [ ] Godot technical experiments
 - [ ] ENet transport experiments
