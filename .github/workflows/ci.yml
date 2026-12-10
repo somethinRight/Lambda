@@ -58,7 +58,9 @@ jobs:
       - name: "Setup ccache"
         uses: hendrikmuhs/ccache-action@v1.2
         with:
-          key: ${{ runner.os }}-debug
+          key: ${{ runner.os }}-catch2-${{ hashFiles('tests/CMakeLists.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-catch2-
 
       - name: "Configure CMake"
         run: >
@@ -130,24 +132,25 @@ jobs:
       - name: "Checkout repository"
         uses: actions/checkout@v4
 
-      - name: "Cache godot-cpp build"
-        uses: actions/cache@v4
+      - name: "Setup ccache"
+        uses: hendrikmuhs/ccache-action@v1.2
         with:
-          path: |
-            build-ext/_deps
-            build-ext/godot-cpp
           key: ${{ runner.os }}-godot-cpp-${{ needs.load-versions.outputs.godot_cpp_tag }}-${{ hashFiles('extension/CMakeLists.txt', 'extension/extension_api.json') }}
           restore-keys: |
             ${{ runner.os }}-godot-cpp-${{ needs.load-versions.outputs.godot_cpp_tag }}-
+            ${{ runner.os }}-godot-cpp-
 
       - name: "Configure CMake (GDExtension)"
         run: >
           cmake -S . -B build-ext
           -DCMAKE_BUILD_TYPE=Debug
           -DBUILD_GODOT_EXTENSION=ON
+          -DCMAKE_C_COMPILER_LAUNCHER=ccache
+          -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+          -DCMAKE_MSVC_DEBUG_INFORMATION_FORMAT=Embedded
 
       - name: "Build GDExtension"
-        run: cmake --build build-ext --config Debug
+        run: cmake --build build-ext --config Debug --parallel
 
       - name: "Upload Compiled Addon (${{ matrix.os }})"
         uses: actions/upload-artifact@v4
@@ -194,6 +197,7 @@ jobs:
         with:
           version: ${{ needs.load-versions.outputs.godot_setup_ver }}
           use-dotnet: false
+          cache: true
 
       - name: "Import Godot Project"
         if: steps.check_game.outputs.exists == 'true'
