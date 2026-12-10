@@ -72,7 +72,7 @@ jobs:
           -DCMAKE_MSVC_DEBUG_INFORMATION_FORMAT=Embedded
 
       - name: "Build Lambda"
-        run: cmake --build build --config Debug --parallel
+        run: cmake --build build --config Debug --parallel 2
 
       - name: "Run Unit & Golden Tests"
         run: ctest --test-dir build -C Debug --output-on-failure
@@ -150,7 +150,7 @@ jobs:
           -DCMAKE_MSVC_DEBUG_INFORMATION_FORMAT=Embedded
 
       - name: "Build GDExtension"
-        run: cmake --build build-ext --config Debug --parallel
+        run: cmake --build build-ext --config Debug --parallel 2
 
       - name: "Upload Compiled Addon (${{ matrix.os }})"
         uses: actions/upload-artifact@v4
