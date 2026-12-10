@@ -80,7 +80,7 @@ jobs:
 
       - name: "Generate Golden Output (Linux)"
         if: runner.os == 'Linux'
-        run: ./build/lambda_math_golden_tests > golden.txt
+        run: ./build/Debug/lambda_math_golden_tests > golden.txt
         shell: bash
 
       - name: "Upload Golden Output"
