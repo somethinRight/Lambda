@@ -55,24 +55,22 @@ jobs:
       - name: "Checkout repository"
         uses: actions/checkout@v4
 
-      - name: "Setup sccache"
-        uses: mozilla-actions/sccache-action@v0.0.6
+      - name: "Setup ccache"
+        uses: hendrikmuhs/ccache-action@v1.2
+        with:
+          key: ${{ runner.os }}-debug
 
       - name: "Configure CMake"
         run: >
           cmake -S . -B build
           -DCMAKE_BUILD_TYPE=Debug
           -DBUILD_GODOT_EXTENSION=OFF
-          -DCMAKE_C_COMPILER_LAUNCHER=sccache
-          -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
+          -DCMAKE_C_COMPILER_LAUNCHER=ccache
+          -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
           -DCMAKE_MSVC_DEBUG_INFORMATION_FORMAT=Embedded
-        env:
-          SCCACHE_GHA_ENABLED: "true"
 
       - name: "Build Lambda"
         run: cmake --build build --config Debug --parallel
-        env:
-          SCCACHE_GHA_ENABLED: "true"
 
       - name: "Run Unit & Golden Tests"
         run: ctest --test-dir build -C Debug --output-on-failure
