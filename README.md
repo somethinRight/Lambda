@@ -1,5 +1,7 @@
 # Lambda - V 0.0.4
 
+![Core Tests](https://github.com/somethinRight/Lambda/actions/workflows/ci.yml/badge.svg)
+
 A Source 2 inspired game framework build in godot.
 
 ## Project Goals
