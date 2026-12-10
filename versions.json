@@ -1,0 +1,13 @@
+{
+  "framework_version": "0.0.5",
+  "godot": {
+    "version": "4.8",
+    "status": "rc1",
+    "full_tag": "4.8-rc1",
+    "commit": "7c97c2977"
+  },
+  "godot_cpp": {
+    "repository": "https://github.com/godotengine/godot-cpp",
+    "git_tag": "master"
+  }
+}

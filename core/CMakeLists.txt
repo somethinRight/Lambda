@@ -1,19 +1,25 @@
 add_library(lambda_core STATIC
     src/core.cpp
+    src/math/determinism.cpp
+    src/math/vector3.cpp
+    include/lambda/core.hpp
+    include/lambda/math/determinism.hpp
+    include/lambda/math/vector3.hpp
 )
 
-target_include_directories(lambda_core
-    PUBLIC include
-)
-
-target_compile_features(lambda_core PUBLIC 
+target_compile_features(lambda_core PUBLIC
     cxx_std_23
 )
 
-target_sources(lambda_core PRIVATE
-    src/math/vector3.cpp
+target_include_directories(lambda_core
+    PUBLIC
+        "${CMAKE_CURRENT_SOURCE_DIR}/include"
+    PRIVATE
+        "${CMAKE_CURRENT_SOURCE_DIR}/src"
 )
 
-target_sources(lambda_core PRIVATE
-    src/math/determinism.cpp
-)
+if(MSVC)
+    target_compile_options(lambda_core PRIVATE /W4 /permissive-)
+else()
+    target_compile_options(lambda_core PRIVATE -Wall -Wextra -Wpedantic)
+endif()
