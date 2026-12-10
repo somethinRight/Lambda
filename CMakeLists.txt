@@ -23,12 +23,12 @@ target_link_libraries(lambda_cli PRIVATE lambda_core)
 include(CTest)
 
 if(BUILD_TESTING)
-    add_executable(lambda_core_tests tests/test_core.cpp)
-    add_executable(lambda_vector3_tests tests/test_vec3.cpp)
-    add_executable(lambda_deterministic_tests tests/test_determinism.cpp)
-    add_executable(lambda_trigonometry_tests tests/test_trigonometry.cpp)
-    add_executable(lambda_atan2_tests tests/test_atan2.cpp)
-    add_executable(lambda_math_golden_tests tests/test_math_golden.cpp)
+    add_executable(lambda_core_tests "tests/test_core.cpp")
+    add_executable(lambda_vector3_tests "tests/math/test_vector3.cpp")
+    add_executable(lambda_deterministic_tests "tests/math/test_determinism.cpp")
+    add_executable(lambda_trigonometry_tests "tests/math/test_trigonometry.cpp")
+    add_executable(lambda_atan2_tests "tests/math/test_atan2.cpp")
+    add_executable(lambda_math_golden_tests "tests/math/test_math_golden.cpp")
 
 
     target_link_libraries(lambda_core_tests PRIVATE lambda_core)
