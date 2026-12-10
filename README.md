@@ -1,6 +1,7 @@
-# Lambda - V 0.0.4
+# Lambda
 
-![Core Tests](https://github.com/somethinRight/Lambda/actions/workflows/ci.yml/badge.svg)
+![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FsomethinRight%2FLambda%2Frefs%2Fheads%2Fmain%2Fversions.json&query=%24.framework_version&&label=Version) ![Core Tests](https://github.com/somethinRight/Lambda/actions/workflows/ci.yml/badge.svg)
+
 
 A Source 2 inspired game framework build in godot.
 
